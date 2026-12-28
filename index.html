@@ -456,7 +456,7 @@ async function conversa(){
 
   var ondaP = onda();
   await fala(["Oi, eu sou a Vee, estou pronta para reunir algumas informações e agilizar o seu atendimento. Como você se chama?"], "ola");
-  await ondaP; setPose("lapis");
+  ondaP.then(function(){ if(pose === "ola") setPose("lapis"); });
   var nome = await digita("Seu nome");
   nome = soNome(nome);
   while(!nome){ await fala(["Desculpa, não peguei o seu nome. Como você se chama?"], "lapis"); nome = soNome(await digita("Seu nome")); }
