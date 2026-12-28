@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Vibee</title>
+<meta name="claude:search" content="Página de links do Studio Vibee, estúdio de arquitetura de interiores. A mascote Vee, um boneco de feltro bordô com touca bege, conversa com o visitante, pergunta o nome e o que ele precisa, indica o serviço (V-Edit, V-Home ou V-Corp) e abre o WhatsApp com a mensagem pronta. Visual escuro em bordô e café. Também conhecida como link na bio ou linktree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* layout: coluna única de 480px, escura como o feed; a Vee fica fixa no topo da conversa e troca de pose */
+:root{--cafe:#3E2B24;--fundo:#2a1c17;--bordo:#5A1E2B;--bordo-claro:#7a2a3b;--creme:#E6E3DD;--prata:#AA9F95;--linha:rgba(230,227,221,.16);--display:'Poppins',system-ui,sans-serif;--corpo:'Poppins',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:#1d1310}
+body{min-height:100vh;background:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(100% 30% at 50% 0%,rgba(122,42,59,.14),rgba(122,42,59,0) 72%),url(fundo.jpg) 0 0/768px 768px repeat,#42210d}
+body{font-family:var(--corpo);font-weight:500;color:var(--creme);line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:480px;margin:0 auto;padding:36px 20px 12px;display:flex;flex-direction:column;gap:22px}
+header{text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 20px;border-radius:14px;border:1px solid var(--linha);background:transparent;color:var(--creme);font:500 16px/1.2 var(--corpo);text-decoration:none;text-align:center;cursor:pointer;transition:background .2s}
+.btn.peq{min-height:44px;padding:9px 18px;font-size:14.5px;border-radius:12px;width:auto;align-self:center}
+.btn:hover{background:rgba(230,227,221,.07)}
+.btn.principal{background:var(--bordo);border-color:var(--bordo-claro)}
+.btn.principal:hover{background:var(--bordo-claro)}
+.topo{text-align:center;padding:4px 0 22px}.topo img{width:210px;height:auto}
+.selo{display:block;margin:28px auto 0;width:44px;height:auto;opacity:.85}
+.botoes{display:flex;flex-direction:column;gap:10px;align-items:center}
+.botoes .btn:not(.peq){width:auto;min-height:40px;padding:8px 18px;font-size:14px;border-radius:12px}
+</style>
+<main class="wrap">
+  <div class="topo"><img src="logo.png" alt="Vibee Studio" width="578" height="274"></div>
+  <nav class="botoes" aria-label="Links principais">
+    <a class="btn principal peq" id="zap-topo" href="#" target="_blank" rel="noopener">Falar direto pelo WhatsApp</a>
+    <a class="btn" href="#servicos">Conhecer os serviços</a>
+  </nav>
+</main>
+
+<style>
+.conv{max-width:480px;margin:0 auto;padding:6px 20px 44px}
+.conv h2{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.15;text-align:center;margin:6px 0 2px;text-wrap:balance}
+.conv .dica{font-size:13px;color:var(--prata);text-align:center;margin-bottom:6px}
+.palco{position:relative;z-index:1;height:240px;display:flex;align-items:flex-end;justify-content:center;padding-top:6px}
+
+.vtilt{transform-origin:50% 100%}
+.vtilt.oi{animation:inclina 3.4s ease-in-out 1}
+@keyframes inclina{0%{transform:rotate(0) translateY(0)}8%{transform:rotate(1deg) translateY(1px) scaleY(.985)}16%{transform:rotate(-1.6deg) translateY(-3px)}50%{transform:rotate(-1.6deg) translateY(-1px)}64%{transform:rotate(0) translateY(0)}100%{transform:rotate(0) translateY(0)}}
+.vwrap{position:relative;width:190px;height:178px;transform-origin:50% 100%;animation:resp 3.4s ease-in-out infinite}
+.vid{position:absolute;left:-6px;bottom:-5px;width:190px;height:260.4px;opacity:0;transition:none;pointer-events:none;object-fit:cover;object-position:0 0}
+.vsrc{position:fixed;left:0;top:0;width:4px;height:4px;overflow:hidden;opacity:.01;pointer-events:none}
+/* a nova cena entra por cima (fade) e a antiga so sai quando a nova ja cobriu, sem ficar translucida */
+.vid{z-index:1}
+.vid.on{opacity:1;z-index:2;transition:opacity .09s linear}
+.vid.out{opacity:1;z-index:1;transition:none}
+.vv #vee,.vv #vee2,.vv .ob{opacity:0!important;visibility:hidden;transition:none}
+.vwrap>img.pose{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+#vee2{opacity:0;transition:opacity .38s ease-in-out}
+#vee2.on{opacity:1}
+.ob{position:absolute;top:0;height:100%;opacity:0;transition:opacity .38s ease-in-out;pointer-events:none}
+.ob img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ob.o1{left:13.9%;width:72.1%}
+.ob.o2{left:16.05%;width:67.9%}
+.p-ola .o1,.p-anota .o2{opacity:1}
+.ob canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lapis{transform-origin:29.2% 66.3%}
+.vwrap.escreve #lapis{animation:escreve .3s ease-in-out 4}
+@keyframes escreve{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(2px,1.5px) rotate(-2.5deg)}50%{transform:translate(-.5px,-1.5px) rotate(1.5deg)}75%{transform:translate(1.5px,.5px) rotate(-1.5deg)}}
+#rabisco{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#rabisco path{fill:none;stroke:#5b4636;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.vwrap.escreve #rabisco{animation:rab 1.4s ease-in-out forwards}
+@keyframes rab{0%{opacity:1}78%{opacity:1}100%{opacity:0}}
+.vwrap.escreve #rabisco path{animation:tra .9s ease-in-out forwards}
+.vwrap.escreve #rabisco path:nth-child(2){animation-delay:.2s}
+.vwrap.escreve #rabisco path:nth-child(3){animation-delay:.4s}
+@keyframes tra{to{stroke-dashoffset:0}}
+.zzz{position:absolute;top:6px;right:-30px;width:60px;height:70px;font-family:var(--display);color:var(--prata);pointer-events:none}
+.zzz b{position:absolute;left:0;bottom:0;font-weight:800;opacity:0;font-size:18px}
+.zzz b:nth-child(2){left:16px;bottom:16px;font-size:24px}
+.zzz b:nth-child(3){left:34px;bottom:34px;font-size:31px}
+.zzz.on b{animation:zf 3.9s ease-in-out infinite}
+.zzz.on b:nth-child(2){animation-delay:1.3s}
+.zzz.on b:nth-child(3){animation-delay:2.6s}
+@keyframes zf{0%{opacity:0;transform:translate(-4px,10px) scale(.6)}18%{opacity:1;transform:translate(0,0) scale(1)}55%{opacity:1;transform:translate(5px,-6px) scale(1.05)}80%,100%{opacity:0;transform:translate(10px,-16px) scale(1.15)}}
+.chat{display:flex;flex-direction:column;gap:10px;padding:14px 14px 10px;height:min(46vh,360px);min-height:240px;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;border:1px solid rgba(230,227,221,.16);border-radius:22px;background:rgba(20,8,2,.28);-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(170,159,149,.4) transparent}
+.b{max-width:86%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.45;animation:entra .25s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.b.vee{align-self:flex-start;background:rgba(230,227,221,.10);border:1px solid var(--linha);border-top-left-radius:4px}
+.b.eu{align-self:flex-end;background:var(--bordo);border:1px solid var(--bordo-claro);border-top-right-radius:4px}
+.digita{display:flex;gap:5px;padding:14px}
+.digita i{width:7px;height:7px;border-radius:50%;background:var(--prata);animation:pisca 1s infinite}
+.digita i:nth-child(2){animation-delay:.15s}.digita i:nth-child(3){animation-delay:.2s}
+@keyframes pisca{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.bandeja{display:flex;flex-direction:column;gap:9px;padding-top:6px;min-height:8px}
+.bandeja .btn{justify-content:flex-start;text-align:left;font-size:15px;min-height:48px;padding:11px 16px}
+.campo{display:flex;gap:8px}
+.campo input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--linha);background:rgba(230,227,221,.06);color:var(--creme);font:500 16px var(--corpo)}
+.campo input::placeholder{color:var(--prata)}
+.campo.grande{align-items:flex-end}
+.campo textarea{flex:1;min-width:0;min-height:104px;padding:12px 14px;border-radius:12px;border:1px solid var(--linha);background:rgba(230,227,221,.06);color:var(--creme);font:500 16px/1.4 var(--corpo);resize:none}
+.campo textarea::placeholder{color:var(--prata)}
+.campo button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--bordo-claro);background:var(--bordo);color:var(--creme);font:500 15px var(--corpo);cursor:pointer}
+.pular{background:none;border:0;color:var(--prata);font:500 14px var(--corpo);text-decoration:underline;cursor:pointer;padding:8px;align-self:center}
+.res{border:1px solid var(--linha);border-radius:16px;padding:16px;background:rgba(90,30,43,.3);display:flex;flex-direction:column;gap:8px;animation:entra .3s ease-out}
+.res .tag{font-size:12px;letter-spacing:.08em;color:var(--prata)}
+.res .nome{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.05}
+.res p{font-size:14px}
+.msg{font-size:12.5px;border-left:2px solid var(--bordo-claro);padding:2px 0 2px 10px;color:var(--prata);white-space:pre-line}
+</style>
+<section class="conv" id="conversa" aria-labelledby="t-conv">
+  <h2 id="t-conv">Converse com a Vee</h2>
+  <p class="dica">A Vee é a assistente virtual da Andressa. Ela entende o que você precisa antes de te passar para o WhatsApp.</p>
+  <div id="sentinela" style="height:1px;margin-bottom:-1px" aria-hidden="true"></div><div class="palco" id="palco"><div class="vtilt oi" id="vtilt"><div class="vwrap p-ola" id="vwrap"><img class="pose" id="vee" src="vee/ola_rest.webp" alt="Vee, a mascote do Studio Vibee: um boneco de feltro bordô com touca bege" width="400" height="520"><img class="pose" id="vee2" src="vee/ola_rest.webp" alt="" aria-hidden="true"><div class="ob o1"><canvas id="onda" width="400" height="520" aria-hidden="true"></canvas></div><div class="ob o2"><img id="lapis" src="vee/anota_lapis.webp" alt="" aria-hidden="true"><svg id="rabisco" viewBox="0 0 377 520" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M126 410 q6-9 12 0 t12 0 t12 0 t12 0 t10 -2"/><path pathLength="100" d="M122 423 q6-9 12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/><path pathLength="100" d="M126 436 q6-9 12 0 t12 0 t12 0"/></svg></div><div class="vsrc" aria-hidden="true"><video id="v_oi" src="vee/vee_oi.mp4" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><video id="v_idle" src="vee/vee_idle.mp4" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><video id="v_escreve" src="vee/vee_escreve.mp4" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><video id="v_pc" src="vee/vee_pc.mp4" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div><span class="zzz" id="zzz" aria-hidden="true"><b>z</b><b>z</b><b>Z</b></span></div></div></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="bandeja" id="bandeja"></div>
+</section>
+
+<style>
+.sec{max-width:480px;margin:0 auto;padding:0 20px 44px;display:flex;flex-direction:column;gap:16px}
+h2.t{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.15;text-wrap:balance}
+.card{border:1px solid var(--linha);border-radius:16px;padding:18px;background:rgba(90,30,43,.55);border-color:rgba(170,100,115,.28);display:flex;flex-direction:column;gap:6px}
+.card h3{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.15}
+.card p{font-size:14px}
+.tag2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--prata)}
+.passos{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:14px;align-items:start}
+.passos li::before{content:counter(p);font-family:var(--display);font-weight:800;font-size:22px;line-height:1.2;color:var(--prata)}
+details{border-bottom:1px solid var(--linha);padding:12px 0}
+summary{cursor:pointer;font-size:15px;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--prata)}
+details[open] summary::after{content:"–"}
+details p{font-size:14px;margin-top:8px;color:var(--prata)}
+.fim{max-width:480px;margin:0 auto;padding:0 20px 56px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.fim small{color:var(--prata);font-size:13px}
+</style>
+<section class="sec" id="servicos" aria-labelledby="t-serv">
+  <h2 class="t" id="t-serv">Os serviços</h2>
+  <div class="card"><div class="tag2">Consultoria online</div><h3>V-Edit</h3><p>Consultoria online para mudanças leves, sem grande obra e sem quebra-quebra, aproveitando o que você já tem. Você envia fotos e medidas e começa pelo briefing, que é uma conversa com a Andressa pelo WhatsApp ou por chamada de vídeo, como preferir. Depois ela faz o moodboard, o layout e o 3D. Você executa por conta própria ou com os profissionais que escolher.</p></div>
+  <div class="card"><div class="tag2">Projeto completo residencial</div><h3>V-Home</h3><p>Projeto completo residencial: da casa ou do apartamento inteiro, ou de ambientes específicos, por exemplo banheiro e quarto. Você escolhe. É para quem quer uma mudança grande e está disposto a se envolver com obra. A Andressa cuida do projeto completo, do layout com 3D ao detalhamento, desenvolvendo plantas, desenhos e planilhas com as informações necessárias para a reforma. O acompanhamento de obra é um serviço à parte e opcional, disponível apenas em São Paulo e Sorocaba.</p></div>
+  <div class="card"><div class="tag2">Projeto completo corporativo</div><h3>V-Corp</h3><p>Projeto completo corporativo, com a identidade do seu negócio: sala comercial, consultório, loja ou qualquer ambiente comercial. É para quem quer uma mudança grande e está disposto a se envolver com obra. A Andressa cuida do projeto completo, do layout com 3D ao detalhamento, desenvolvendo plantas, desenhos e planilhas com as informações necessárias para a reforma. O acompanhamento de obra é um serviço à parte e opcional, disponível apenas em São Paulo e Sorocaba.</p></div>
+</section>
+<section class="sec" aria-labelledby="t-como">
+  <h2 class="t" id="t-como">Como funciona</h2>
+  <ol class="passos">
+    <li><span>Você envia as informações do seu espaço pelo WhatsApp.</span></li>
+    <li><span>A Andressa conversa com você para entender o que você precisa.</span></li>
+    <li><span>Você recebe a proposta com o valor do seu caso.</span></li>
+    <li><span>Com a proposta aprovada, assinamos o contrato e o projeto começa.</span></li>
+  </ol>
+</section>
+<section class="sec" aria-labelledby="t-duv">
+  <h2 class="t" id="t-duv">Dúvidas frequentes</h2>
+  <div>
+    <details><summary>Quanto custa?</summary><p>Depende. O valor varia conforme as necessidades de cada cliente e é a Andressa quem passa, depois de entender o seu caso. Cada detalhe do espaço altera o orçamento.</p></details>
+    <details><summary>Como funciona o atendimento?</summary><p>O contato inicial é com a Vee ou direto pelo WhatsApp com a Andressa. Você envia as informações do espaço e ela te responde depois de analisar o seu caso. Se for preciso, a Andressa faz uma chamada de vídeo com você.</p></details>
+    <details><summary>Atende quem mora fora de São Paulo?</summary><p>Sim. Os projetos V-Edit, V-Home e V-Corp podem ser feitos à distância para qualquer cidade do mundo.</p></details>
+    <details><summary>Vocês acompanham a obra?</summary><p>O acompanhamento de obra é oferecido apenas em São Paulo e Sorocaba.</p></details>
+  </div>
+</section>
+<section class="fim">
+  <a class="btn principal" id="zap-fim" href="#" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  <a class="btn" href="https://www.instagram.com/studiovibee.arq/" target="_blank" rel="noopener">Instagram @studiovibee.arq</a>
+  <img class="selo" src="icone.png" alt="" width="763" height="669">
+  <small>Seu projeto é o próximo.</small>
+</section>
+
+<script>
+/* Número do WhatsApp com DDI e DDD, só dígitos. Ex.: "5511999999999". Vazio abre o WhatsApp para escolher o contato. */
+var WHATSAPP = "5515998282265";
+
+function zapLink(t){ return (WHATSAPP ? "https://wa.me/" + WHATSAPP : "https://wa.me/") + "?text=" + encodeURIComponent(t); }
+var oi = "Oi, Andressa! Vim pelo seu Instagram e quero conversar sobre um projeto.";
+document.getElementById("zap-topo").href = zapLink(oi);
+document.getElementById("zap-fim").href = zapLink(oi);
+
+var SERV = {
+  edit:{nome:"V-Edit",txt:"Consultoria online para mudanças leves. Você envia fotos e medidas e começa pelo briefing, uma conversa com a Andressa por WhatsApp ou chamada de vídeo. Depois ela faz o moodboard, o layout e o 3D.",pose:"notebook"},
+  home:{nome:"V-Home",txt:"Projeto completo residencial: da casa ou do apartamento inteiro, ou de ambientes específicos, do layout com 3D ao detalhamento.",pose:"planta_baixa"},
+  corp:{nome:"V-Corp",txt:"Projeto completo corporativo, para qualquer ambiente comercial: sala comercial, consultório, loja e mais.",pose:"anda"}
+};
+
+var POSES = ["ola_rest","anota_base","anota_lapis","lapis","anota","vaso","fita","pula","chave","dorme","planta_baixa","notebook","joia","anda"];
+POSES.forEach(function(p){ var i = new Image(); i.src = "vee/" + p + ".webp"; });
+
+var vee = document.getElementById("vee"), vee2 = document.getElementById("vee2"), vwrap = document.getElementById("vwrap"), vtilt = document.getElementById("vtilt"), zzz = document.getElementById("zzz"), VID = {oi:document.getElementById("v_oi"), idle:document.getElementById("v_idle"), escreve:document.getElementById("v_escreve"), pc:document.getElementById("v_pc")}, vvAtual = null, vvTimer = {}, reduz = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var palcoEl = document.getElementById("palco"), sentEl = document.getElementById("sentinela");
+if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ palcoEl.classList.toggle("stuck", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(sentEl); } else { palcoEl.classList.add("stuck"); }
+var chat = document.getElementById("chat"), bandeja = document.getElementById("bandeja");
+var pose = "", antes = "ola", dormindo = false, idle = null, trocando = null;
+function arq(p){ return "vee/" + (p === "ola" ? "ola_rest" : p === "anota" ? "anota_base" : p) + ".webp"; }
+
+function setPose(p){
+  if(p === pose) return;
+  pose = p;
+  vwrap.classList.toggle("p-ola", p === "ola");
+  vwrap.classList.toggle("p-anota", p === "anota");
+  vtilt.classList.toggle("oi", p === "ola");
+  zzz.classList.toggle("on", p === "dorme");
+  var k = p === "ola" ? "oi" : p === "lapis" ? "idle" : p === "anota" ? "escreve" : p === "dorme" ? null : "pc";
+  if(!k){ vwrap.classList.remove("vv"); vee.src = arq(p); }
+  if(k !== vvAtual){
+    for(var n in VID){
+      var v = VID[n], o = CV[n];
+      if(n === k){
+        clearTimeout(vvTimer[n]);
+        try{ v.currentTime = 0; }catch(e){}
+        o.el.classList.remove("out"); o.vivo = Infinity; o.t = -1; o.pend = !!o.gl;
+        if(!o.gl){ o.el.classList.add("on"); vwrap.classList.add("vv"); }
+        if(!reduz){ try{ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){} }
+      } else if(o.el.classList.contains("on")){
+        o.el.classList.remove("on"); o.pend = false; o.vivo = performance.now() + 1600;
+        if(k){ o.el.classList.add("out"); (function(o){ setTimeout(function(){ if(!o.el.classList.contains("on")) o.el.classList.remove("out"); }, 1500); })(o); }
+        (function(v, n){ vvTimer[n] = setTimeout(function(){ try{ v.pause(); }catch(e){} }, 1550); })(v, n);
+      }
+    }
+    vvAtual = k;
+  }
+  clearTimeout(trocando);
+  vee2.src = arq(p); vee2.classList.add("on");
+  trocando = setTimeout(function(){
+    vee.src = arq(p);
+    vee2.classList.remove("on");
+  }, 400);
+}
+var CV = {};
+(function(){
+  var VS = "attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
+  var FS = "precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(min(uv.x*.5,.4985),uv.y)).rgb;float a=texture2D(t,vec2(.5015+uv.x*.497,uv.y)).r;gl_FragColor=vec4(c*a,a);}";
+  function sh(gl, t, src){ var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+  for(var n in VID){
+    var v = VID[n], o = {vivo: 0, t: -1, el: null, gl: null};
+    try{
+      var cv = document.createElement("canvas"); cv.className = "vid"; cv.width = 576; cv.height = 790;
+      var gl = cv.getContext("webgl", {premultipliedAlpha: true, alpha: true, preserveDrawingBuffer: true});
+      if(!gl) throw 0;
+      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 0;
+      gl.useProgram(pr);
+      var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      o.el = cv; o.gl = gl; vwrap.insertBefore(cv, zzz);
+    }catch(e){
+      v.className = "vid"; vwrap.insertBefore(v, zzz); o.el = v; o.gl = null;
+    }
+    CV[n] = o;
+  }
+  function loop(){
+    var agora = performance.now();
+    for(var n in CV){
+      var o = CV[n], v = VID[n];
+      if(!o.gl || o.vivo < agora) continue;
+      if(v.readyState >= 2 && !v.seeking && v.currentTime !== o.t){
+        o.t = v.currentTime;
+        try{ o.gl.texImage2D(o.gl.TEXTURE_2D, 0, o.gl.RGBA, o.gl.RGBA, o.gl.UNSIGNED_BYTE, v); o.gl.clearColor(0,0,0,0); o.gl.clear(o.gl.COLOR_BUFFER_BIT); o.gl.drawArrays(o.gl.TRIANGLE_STRIP, 0, 4); if(o.pend){ o.pend = false; o.el.classList.add("on"); vwrap.classList.add("vv"); setTimeout(function(){ for(var q in CV){ if(!CV[q].el.classList.contains("on")) CV[q].el.classList.remove("out"); } }, 110); } }catch(e){}
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+var ondaFr = [], ondaCv = document.getElementById("onda"), ondaCx = ondaCv.getContext("2d");
+for(var k = 0; k < 18; k++){ var im = new Image(); im.src = "vee/ola_f/f" + (k < 10 ? "0" + k : k) + ".webp"; ondaFr.push(im); }
+function ss(a, b, x){ var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function anguloOnda(t){ var env = ss(0, .55, t) * (1 - ss(2.5, 3.4, t)); return env * (-1.5 + 7.5 * Math.sin(2 * Math.PI * 1.55 * (t - .25))); }
+function onda(){
+  return new Promise(function(res){
+    var t0 = null;
+    function quadro(ts){
+      if(t0 === null) t0 = ts;
+      var t = (ts - t0) / 1000, fim = t >= 3.4 || pose !== "ola";
+      var ang = fim ? 0 : anguloOnda(t), pos = Math.max(0, Math.min(16.999, ang + 10)), i = Math.floor(pos), f = pos - i;
+      ondaCx.clearRect(0, 0, 400, 520);
+      if(ondaFr[i].complete){ ondaCx.globalAlpha = 1; ondaCx.drawImage(ondaFr[i], 0, 0); }
+      if(f > .02 && ondaFr[i + 1].complete){ ondaCx.globalAlpha = f; ondaCx.drawImage(ondaFr[i + 1], 0, 0); }
+      ondaCx.globalAlpha = 1;
+      if(fim){ ondaCx.clearRect(0, 0, 400, 520); res(); } else requestAnimationFrame(quadro);
+    }
+    requestAnimationFrame(quadro);
+  });
+}
+var cdEscreve = false;
+function escrevendo(){
+  if(cdEscreve) return; cdEscreve = true;
+  if(pose !== "anota"){ setPose("anota"); }
+  setTimeout(function(){
+    vwrap.classList.remove("escreve"); void vwrap.offsetWidth; vwrap.classList.add("escreve");
+  }, pose === "anota" ? 0 : 420);
+  setTimeout(function(){ vwrap.classList.remove("escreve"); cdEscreve = false; }, 1700);
+}
+function soNome(t){
+  var x = String(t || "").replace(/\s+/g, " ").trim();
+  var m = x.match(/(?:^|[\s,.!?;:])(?:meu nome (?:é|e|seria)|meu primeiro nome (?:é|e)|me chamo|me chamam de|pode(?:m)? me chamar de|eu sou|sou|aqui (?:é|e|quem fala é|quem fala e)|nome(?: completo)?(?::| é| e))\s+(?:a |o |da |do )?(.+)$/i);
+  var r = m ? m[1] : x;
+  if(!m){
+    var g = /^(?:oi+|ol[aá]|oie|opa|e a[ií]|bom dia|boa tarde|boa noite|hey|hello|eae)[\s,!.:;-]*/i, v = /^(?:vee|vi|via|vê)\b[\s,!.:;-]*/i, ok = true;
+    while(ok){ var a = r; r = r.replace(g, "").replace(v, ""); ok = r !== a; }
+  }
+  r = r.split(/[,.!?;:\n]|\btudo\b|\bprazer\b|\bpreciso\b|\bquero\b| e (?:você|voce|vc|aí|ai)(?=\s|$|[?!.,])/i)[0].replace(/^(?:é|e|eh)\s+/i, "").trim();
+  if(!r) return "";
+  r = r.replace(/^(?:a|o)\s+(?=\S)/i, "");
+  var p = r.split(" ").filter(Boolean).slice(0, 3);
+  if(p.length && p.length > 1 && /^(?:de|da|do|das|dos|e)$/i.test(p[p.length - 1])) p.pop();
+  return p.map(function(w, i){ return (i && /^(?:de|da|do|das|dos|e)$/i.test(w)) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(" ").slice(0, 40) || x.slice(0, 40);
+}
+var PERG = /\?|\bo ?que (e|sao|significa|quer dizer)\b|\bque (e|sao)\b|explic|significa|quer dizer|pra que serve|para que serve|como funciona/;
+var BANCO = [
+  [/(por ?que|porque|pq|motivo|por qual|como voce (chegou|escolheu|decidiu)|com base|baseado)[^?]*(servico|v[ -]?(edit|home|corp)|indic|escolh|esse|este|isso)|(servico|indic)[^?]*(por ?que|porque|motivo)/, function(c){
+    var fim = "";
+    if(c.v === "edit") return ["Indiquei o V-Edit porque você quer um caminho claro para executar, e ele é pensado para mudanças leves, aproveitando o que você já tem e sem quebra-quebra 😊" + fim];
+    if(c.v === "corp") return ["Indiquei o V-Corp porque você quer o projeto completo para o seu espaço comercial, com plantas, desenhos e planilhas para a obra ser executada." + fim];
+    return ["Indiquei o V-Home porque você quer o projeto completo" + (c.amb ? " para o ambiente que você escolheu (" + c.amb + ")" : " da casa ou do apartamento inteiro") + ", com plantas, desenhos e planilhas para a obra ser executada." + fim];
+  }],
+  [/obrigad|brigad|valeu|agradec/, ["Imagina 🤎"]],
+  [/^(oi+|ola|oie|bom dia|boa tarde|boa noite)\b/, ["Oi 😊 Me conta a sua dúvida."]],
+  [/pre[cç]o|valor|quanto (custa|cobra|fica|e)\b|or[cç]amento|custa|investimento|cobr/, ["Depende. O valor varia conforme as necessidades de cada cliente, e é a Andressa quem passa depois de entender o seu caso. Cada detalhe do espaço altera o orçamento."]],
+  [/prazo|quanto tempo|demora|semanas|meses|entrega/, ["O prazo depende do serviço e do tamanho do espaço. A Andressa combina com você depois de entender o seu caso."]],
+  [/contratar|contrato (o|um)|quero fechar|fechar (o|um|com)|como (faco|fazer|eu faco) (pra|para) (contrat|fechar|comecar)|como comeco|como comecar|quero comecar/, ["É só dar continuidade por aqui e falar com a Andressa pelo WhatsApp 🤎 Ela te responde, entende o seu caso e segue com você."]],
+  [/contrato|proposta/, ["Depois de entender o seu caso, a Andressa envia a proposta. Se você aprovar, vocês assinam o contrato e o projeto começa."]],
+  [/nao sei (qual|se)|indecis|em duvida entre|qual (o )?(melhor|servico|devo|escolho)|diferen|v[ -]?edit.*v[ -]?home|v[ -]?home.*v[ -]?edit/, ["O V-Edit é uma consultoria para mudanças leves, e você executa. O V-Home e o V-Corp são projetos completos de execução e entrega, com plantas, desenhos e planilhas. A diferença entre eles é que o V-Home é residencial e o V-Corp, corporativo. Se ainda ficar na dúvida, a Andressa conversa com você e te explica melhor."]],
+  [/moodboard|mood board|painel de referencia/, ["Moodboard é um painel visual com as referências do seu espaço: cores, materiais, texturas e o clima que você quer. Ele ajuda você a enxergar o estilo antes de qualquer decisão e deixa você e a Andressa alinhadas."], true],
+  [/\b3 ?d\b|tres ?d|tridimensional|perspectiva/, ["O 3D é uma imagem do seu ambiente feita pelo computador, para você visualizar como vai ficar depois da mudança, antes de comprar ou mexer em qualquer coisa."], true],
+  [/layout|disposicao|distribuicao|posicao dos moveis/, ["Layout é a organização do espaço: onde fica cada móvel, como você circula, com as medidas para você entender se te atende, para o ambiente funcionar bem no seu dia a dia."], true],
+  [/briefing/, ["Briefing é a conversa inicial em que a Andressa entende como você usa o espaço, o que te incomoda e o que você quer. É a base de todo o trabalho e pode ser feito por WhatsApp ou chamada de vídeo, da forma que você preferir."], true],
+  [/detalhamento|planilha|planta baixa|projeto executivo|desenhos/, ["Detalhamento é a parte técnica do projeto: plantas, desenhos e planilhas com as informações necessárias para a reforma ser executada."], true],
+  [/fornecedor|marceneir|profissionais|mao de obra|empreiteir|pedreiro/, ["A Andressa tem fornecedores de confiança e indica quando você fecha o acompanhamento de obra. Mas é opcional: você pode passar o contato e fechar com os seus fornecedores, e ela acompanha a obra de qualquer maneira, tanto com os dela quanto com os seus. Ela prefere trabalhar com os dela, mas a escolha é sua 🤎"]],
+  [/obra|acompanh|execu[cç]|executam|quem faz/, ["A Andressa cuida do projeto. O acompanhamento de obra é um serviço à parte e opcional, disponível apenas em São Paulo e Sorocaba. Fora dessas cidades o projeto é feito à distância."]],
+  [/so (o|a|um|uma) |um ambiente|ambientes|apenas|somente|so o |so a /, ["Pode sim! O V-Home pode ser da casa ou do apartamento inteiro, ou só de ambientes específicos, como o banheiro, ou banheiro e quarto 🤎"]],
+  [/quebra|reforma|demoli/, ["O V-Edit é para mudanças leves, sem reforma com quebra, aproveitando o que você já tem. Se a ideia é uma reforma maior, o indicado é o V-Home ou o V-Corp."]],
+  [/v[ -]?edit|consultoria/, ["O V-Edit é a consultoria online da Andressa para mudanças leves: você envia fotos e medidas, começa pelo briefing, uma conversa por WhatsApp ou chamada de vídeo, e ela faz o moodboard, o layout e o 3D."], true],
+  [/v[ -]?home|residencial/, ["O V-Home é o projeto completo residencial: da casa ou do apartamento inteiro, ou de ambientes específicos, do layout com 3D ao detalhamento."], true],
+  [/v[ -]?corp|corporativ|comercial|consultorio|loja/, ["O V-Corp é o projeto completo corporativo, para qualquer ambiente comercial, do layout com 3D ao detalhamento."], true],
+  [/outra cidade|fora de|distancia|remot|moro em|mora em|atende (em|na)|onde (voce|a andressa|fica)|cidade/, ["A Andressa é de São Paulo e os projetos podem ser feitos à distância para qualquer cidade do mundo."]],
+  [/portfolio|exemplo|trabalhos|instagram|insta\b|fotos dos projetos/, ["Você pode ver alguns dos trabalhos da Andressa no Instagram @studiovibee.arq 🤎"]],
+  [/pinterest|referenc|pastinha|pasta de|inspirac/, ["A Andressa adora uma pastinha de referências no Pinterest. Assim você já chega com o que gosta. Pode mandar o link pra ela junto com a conversa 🤎"]],
+  [/planta|foto|medida|medir/, ["Plantas, fotos e medidas ajudam muito a Andressa a entender o espaço. Pode mandar por lá, junto com a conversa. Se você ainda não tem, é só avisar."]],
+  [/atendimento|contato|falar com a andressa|chamada|video|online|reuniao/, ["O contato inicial é com a Vee ou direto pelo WhatsApp com a Andressa. Você envia as informações do espaço e ela te responde depois de analisar o seu caso. Se for preciso, a Andressa faz uma chamada de vídeo com você."]],
+  [/whatsapp|enviar|mandar/, ["No fim você toca no botão e abre o WhatsApp da Andressa com a nossa conversa pronta. É só enviar."]],
+  [/\bia\b|robo|inteligencia|pessoa real|e (uma )?pessoa/, ["Eu sou a Vee, assistente virtual da Andressa. Eu organizo as informações por aqui para agilizar o atendimento, mas é ela quem conversa com você de verdade no WhatsApp 😊"]]
+];
+function acha(t, ctx){
+  var x = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  var perg = PERG.test(x);
+  for(var i = 0; i < BANCO.length; i++){
+    if(BANCO[i][0].test(x) && (!BANCO[i][2] || perg)){
+      var a = BANCO[i][1];
+      return typeof a === "function" ? a(ctx || {}) : a;
+    }
+  }
+  return null;
+}
+function textoServico(v, amb, entrega){
+  var preco = "O valor varia conforme as necessidades do seu caso, e é a Andressa quem passa depois de entender o que você precisa.";
+  var obra = "O acompanhamento de obra é um serviço à parte e opcional, disponível apenas em São Paulo e Sorocaba.";
+  if(v === "edit"){
+    var e = /3D/.test(entrega || "") ? "o moodboard, o layout e o 3D" : "o moodboard e o layout";
+    return ["O V-Edit é a consultoria online da Andressa para mudanças leves, sem grande obra e sem quebra-quebra, aproveitando o que você já tem.",
+      "Você envia fotos e medidas e começa pelo briefing, que é uma conversa com a Andressa pelo WhatsApp ou por chamada de vídeo, como preferir. Depois ela faz " + e + " do seu espaço. Você executa por conta própria ou com os profissionais que escolher.",
+      preco];
+  }
+  if(v === "corp"){
+    return ["O V-Corp é o projeto completo corporativo da Andressa, para sala comercial, consultório, loja ou qualquer ambiente comercial. É para quem quer uma mudança grande e está disposto a se envolver com obra.",
+      "Ela cuida do projeto completo, do layout com 3D ao detalhamento, desenvolvendo plantas, desenhos e planilhas com as informações necessárias para a reforma. " + obra,
+      preco];
+  }
+  return ["O V-Home é o projeto completo residencial da Andressa, para quem quer uma mudança grande e está disposto a se envolver com obra. Pode ser da casa ou do apartamento inteiro, ou de ambientes específicos" + (amb ? " (no seu caso, " + amb + ")" : "") + ".",
+    "Ela cuida do projeto completo, do layout com 3D ao detalhamento, desenvolvendo plantas, desenhos e planilhas com as informações necessárias para a reforma. " + obra,
+    preco];
+}
+function anota(){ setPose("anota"); }
+var mexeu = false;
+function rola(){ try{ chat.scrollTo({top: chat.scrollHeight, behavior: "smooth"}); }catch(e){ chat.scrollTop = chat.scrollHeight; } }
+function bolha(txt, quem){
+  var d = document.createElement("div"); d.className = "b " + quem; d.textContent = txt;
+  chat.appendChild(d); return d;
+}
+function limpa(){ bandeja.innerHTML = ""; }
+function espera(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+async function fala(linhas, p){
+  if(p) setPose(p);
+  for(var i = 0; i < linhas.length; i++){
+    var t = document.createElement("div"); t.className = "b vee digita"; t.innerHTML = "<i></i><i></i><i></i>";
+    chat.appendChild(t); rola();
+    await espera(300 + Math.min(linhas[i].length * 5, 300));
+    t.remove(); bolha(linhas[i], "vee"); rola();
+    await espera(60);
+  }
+}
+function acorda(){
+  clearTimeout(idle);
+  if(dormindo){
+    dormindo = false; setPose(antes);
+    bolha("Voltei. Pode continuar.", "vee"); rola();
+  }
+  idle = setTimeout(function(){
+    if(bandeja.children.length){ dormindo = true; antes = pose; setPose("dorme"); }
+  }, 45000);
+}
+document.getElementById("conversa").addEventListener("pointerdown", function(){ mexeu = true; acorda(); });
+document.getElementById("conversa").addEventListener("keydown", function(){ mexeu = true; acorda(); });
+
+function escolhe(ops){
+  return new Promise(function(res){
+    limpa();
+    ops.forEach(function(o){
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o.t;
+      b.addEventListener("click", function(){ limpa(); bolha(o.t, "eu"); rola(); acorda(); anota(); res(o); });
+      bandeja.appendChild(b);
+    });
+    acorda(); rola();
+  });
+}
+function digita(ph, pular, grande){
+  return new Promise(function(res){
+    limpa();
+    var f = document.createElement("form"); f.className = "campo";
+    var i;
+    if(grande){ f.className = "campo grande"; i = document.createElement("textarea"); i.rows = 4; i.maxLength = 400; i.addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", {cancelable:true})); } }); }
+    else { i = document.createElement("input"); i.type = "text"; i.maxLength = 120; i.autocomplete = "off"; }
+    i.id = "resp"; i.placeholder = ph;
+    i.setAttribute("aria-label", ph);
+    i.addEventListener("input", function(){ escrevendo(); });
+    var b = document.createElement("button"); b.type = "submit"; b.textContent = "Enviar";
+    f.append(i, b);
+    f.addEventListener("submit", function(e){
+      e.preventDefault(); var v = i.value.trim(); if(!v) return;
+      limpa(); bolha(v, "eu"); rola(); acorda(); anota(); res(v);
+    });
+    bandeja.appendChild(f);
+    if(pular){
+      var p = document.createElement("button"); p.type = "button"; p.className = "pular"; p.textContent = pular;
+      p.addEventListener("click", function(){ limpa(); bolha(pular, "eu"); rola(); acorda(); res(""); });
+      bandeja.appendChild(p);
+    }
+    acorda();
+  });
+}
+
+async function conversa(){
+  chat.innerHTML = ""; limpa(); setPose("ola");
+  var pontos = {edit:0,home:0,corp:0}, resp = [];
+  function soma(s){ for(var k in s) pontos[k] += s[k]; }
+
+  var ondaP = onda();
+  await fala(["Oi, eu sou a Vee, estou pronta para reunir algumas informações e agilizar o seu atendimento. Como você se chama?"], "ola");
+  await ondaP; setPose("lapis");
+  var nome = await digita("Seu nome");
+  nome = soNome(nome);
+  while(!nome){ await fala(["Desculpa, não peguei o seu nome. Como você se chama?"], "lapis"); nome = soNome(await digita("Seu nome")); }
+  await fala(["Prazer, " + nome + " 😊 Qual espaço você quer transformar?"], "lapis");
+  var o1 = await escolhe([
+    {t:"Minha casa ou apartamento", r:"casa ou apartamento", corp:false},
+    {t:"Consultório, loja ou sala comercial", r:"consultório, loja ou sala comercial", corp:true}]);
+  resp.push("Espaço: " + o1.r);
+  var amb = "";
+  if(!o1.corp){
+    await fala(["Você quer renovar a casa ou o apartamento completo, ou só um ambiente?"], "lapis");
+    var oa = await escolhe([
+      {t:"A casa ou o apartamento completo", r:"completo", amb:false},
+      {t:"Só um ambiente", r:"só um ambiente", amb:true}]);
+    if(oa.amb){
+      await fala(["Qual ambiente?"], "lapis");
+      amb = (await digita("Ex.: banheiro, cozinha, sala")).slice(0, 40);
+      resp.push("Ambiente: " + (amb || "só um ambiente"));
+    } else resp.push("Tamanho: casa ou apartamento completo");
+  }
+
+  await fala(["Em que cidade ele fica?"], "lapis");
+  var oc = await escolhe([
+    {t:"São Paulo ou Sorocaba", r:"São Paulo ou Sorocaba", longe:false},
+    {t:"Outra cidade", r:"outra cidade", longe:true}]);
+  resp.push("Cidade: " + oc.r);
+
+  await fala([o1.corp ? "Como está o espaço hoje?" : "Como está o imóvel hoje?"], "lapis");
+  var o2 = await escolhe([
+    {t:"Já vivo ou uso nele", r:"já vivo ou uso o espaço", est:"habitado"},
+    {t:"Novo, recém-entregue pela construtora", r:"novo, recém-entregue pela construtora", est:"novo"},
+    {t:"Acabei de comprar ou alugar, mas não veio da construtora", r:"acabei de comprar ou alugar, não veio da construtora", est:"recente"}]);
+  resp.push("Imóvel: " + o2.r);
+
+  await fala(["Quanto você quer que a Andressa resolva?"], "lapis");
+  var o3 = await escolhe([
+    {t:"Quero um caminho claro para eu executar", r:"quero um caminho claro para eu executar", edit:true},
+    {t:"Quero o projeto completo para a obra ser executada", r:"quero o projeto completo para a obra ser executada", edit:false}]);
+  resp.push("Ajuda: " + o3.r);
+
+  var v = o3.edit ? "edit" : (o1.corp ? "corp" : "home");
+  if(v === "edit"){
+    await fala(["O que você precisa ver pronto?"], "lapis");
+    var o4 = await escolhe([
+      {t:"Moodboard e layout", r:"moodboard e layout"},
+      {t:"Moodboard, layout e 3D", r:"moodboard, layout e 3D"}]);
+    resp.push("Entrega: " + o4.r);
+  }
+
+  await fala(["Você tem plantas e fotos do espaço?"], "lapis");
+  var o5 = await escolhe([
+    {t:"Já tenho", r:"já tenho plantas e fotos do espaço e vou enviar pelo WhatsApp", tem:true},
+    {t:"Ainda não", r:"ainda não tenho plantas e fotos do espaço", tem:false}]);
+  resp.push("Plantas e fotos: " + o5.r);
+
+  if(o2.est !== "novo"){
+    await fala([o2.est === "habitado" ? "O que mais te incomoda nesse espaço hoje?" : "Tem algo nesse espaço que você já sabe que quer mudar?"], "lapis");
+    var inc = await digita("Conta pra mim com as suas palavras", "Prefiro contar para a Andressa", true);
+    if(inc) resp.push((o2.est === "habitado" ? "O que me incomoda: " : "O que quero mudar: ") + inc.slice(0, 300));
+  }
+
+  await fala(["Já adiantando: a Andressa adora trabalhar com uma pastinha de referências no Pinterest, porque assim você já chega com o que gosta. Você já tem uma pastinha?"], "lapis");
+  var op = await escolhe([
+    {t:"Já tenho uma pastinha", r:"já tenho uma pastinha de referências no Pinterest", tem:true},
+    {t:"Ainda não, mas vou montar", r:"ainda não tenho pastinha, mas vou montar", tem:false, k:"eu"},
+    {t:"Prefiro que a Andressa monte comigo", r:"prefiro que a Andressa monte a pastinha comigo", tem:false, k:"ela"}]);
+  if(op.tem){
+    await fala(["Que bom 😊 Se quiser, cole o link aqui. Se preferir, é só mandar para a Andressa depois."], "lapis");
+    var lk = await digita("Cole o link da sua pastinha", "Mando depois", true);
+    resp.push("Referências: " + op.r + (lk ? " (" + lk.slice(0, 300) + ")" : ", vou enviar o link depois"));
+  } else {
+    resp.push("Referências: " + op.r);
+    await fala([op.k === "eu" ? "Eba! A Andressa vai adorar! Escolha imagens que te representem, seja nas cores, no layout, em um móvel, decoração e vibee. Depois é só mandar o link pra Andressa 🤎" : "Combinado, vou avisar a Andressa 🤎"], "lapis");
+  }
+  await fala(["Quer me contar mais alguma coisa sobre o que você imagina para o espaço?"], "lapis");
+  var mais = await digita("Escreva livremente aqui", "Não, pode seguir", true);
+  if(mais) resp.push("Mais detalhes: " + mais.slice(0, 300));
+
+  var s = SERV[v];
+  await fala(["Pronto, " + nome + ", já organizei tudo aqui ✨ O serviço que melhor te atende é o " + s.nome + "."], "pula");
+  setPose(s.pose);
+
+  function monta(){ return "Oi, Andressa! Aqui é " + nome + ". Conversei com a Vee e o serviço que mais combina comigo é o " + s.nome + ".\n" + resp.join("\n") + "\nPodemos conversar?"; }
+  var msg = monta();
+  var card = document.createElement("div"); card.className = "res";
+  var tg = document.createElement("div"); tg.className = "tag"; tg.textContent = "O SERVIÇO QUE COMBINA COM VOCÊ";
+  var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = s.nome;
+  var tx = document.createElement("p"); tx.textContent = s.txt;
+  var pv = document.createElement("div"); pv.className = "msg"; pv.textContent = msg;
+  card.append(tg, nm, tx, pv); chat.appendChild(card); rola();
+  await espera(500);
+  await fala(["Ficou alguma dúvida?"], "lapis");
+  var od = await escolhe([
+    {t:"Sim, tenho uma dúvida", r:"sim", tem:true},
+    {t:"Não, tudo certo", r:"não", tem:false}]);
+  while(od.tem){
+    await fala(["Me conta, vai ser um prazer te ajudar 🤎"], "lapis");
+    var dv = await digita("Escreva a sua dúvida aqui", null, true);
+    if(!dv){ break; }
+    var ach = acha(dv, {v: v, amb: amb});
+    resp.push("Minha dúvida: " + dv.slice(0, 300) + (ach ? "" : " (a Vee não tinha resposta pronta)"));
+    msg = monta(); pv.textContent = msg;
+    await fala(ach || ["Poxa, " + nome + ", não sei te responder isso, mas já acrescentei no formulário para encaminhar para a Andressa, tudo bem? Ela vai saber te explicar ☺️"], "anota");
+    await fala(["Ficou mais alguma dúvida?"], "lapis");
+    od = await escolhe([
+      {t:"Sim, tenho outra dúvida", r:"sim", tem:true},
+      {t:"Não, tudo certo", r:"não", tem:false}]);
+  }
+  await fala(["Você está de acordo com esse serviço?"], "lapis");
+  var ac = await escolhe([
+    {t:"Sim, é isso que eu preciso", r:"de acordo com o serviço " + s.nome, ok:true},
+    {t:"Quero conversar com a Andressa antes", r:"quero conversar com a Andressa antes de decidir o serviço", ok:false}]);
+  resp.push("Sobre o serviço: " + ac.r); msg = monta(); pv.textContent = msg;
+  await fala(["Você gostaria de acrescentar algo ou podemos seguir?"], "lapis");
+  var ad = await escolhe([
+    {t:"Quero acrescentar", r:"sim", tem:true},
+    {t:"Podemos seguir", r:"não", tem:false}]);
+  if(ad.tem){
+    await fala(["Pode escrever 🤎"], "lapis");
+    var ex = await digita("Escreva aqui o que quiser acrescentar", null, true);
+    if(ex){ resp.push("Quero acrescentar: " + ex.slice(0, 400)); msg = monta(); pv.textContent = msg; }
+  }
+  await fala([o5.tem ? "Perfeito 😊 Ao enviar para a Andressa, mande também por lá as plantas e as fotos do espaço, e ela te responde por lá." : "Perfeito 😊 Agora é só enviar para a Andressa, que ela te responde por lá."], "chave");
+  limpa();
+  var a = document.createElement("a"); a.className = "btn principal"; a.href = zapLink(msg); a.target = "_blank"; a.rel = "noopener";
+  a.textContent = "Mandar essa conversa para a Andressa";
+  var r = document.createElement("button"); r.type = "button"; r.className = "pular"; r.textContent = "Conversar de novo";
+  r.addEventListener("click", conversa);
+  bandeja.append(a, r); rola();
+  clearTimeout(idle);
+}
+conversa();
+</script>
+</body>
+</html>
