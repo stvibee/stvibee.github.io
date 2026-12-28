@@ -216,9 +216,10 @@ function setPose(p){
         o.el.classList.remove("out"); o.vivo = Infinity; o.t = -1; o.pend = !!o.gl;
         if(!o.gl){ o.el.classList.add("on"); vwrap.classList.add("vv"); }
         if(!reduz){ try{ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){} }
-      } else if(o.el.classList.contains("on")){
+      } else if(o.pend || o.el.classList.contains("on")){
+        var tinhaOn = o.el.classList.contains("on");
         o.el.classList.remove("on"); o.pend = false; o.vivo = performance.now() + 1600;
-        if(k){ o.el.classList.add("out"); (function(o){ setTimeout(function(){ if(!o.el.classList.contains("on")) o.el.classList.remove("out"); }, 1500); })(o); }
+        if(k && tinhaOn){ o.el.classList.add("out"); (function(o){ setTimeout(function(){ if(!o.el.classList.contains("on")) o.el.classList.remove("out"); }, 1500); })(o); }
         (function(v, n){ vvTimer[n] = setTimeout(function(){ try{ v.pause(); }catch(e){} }, 1550); })(v, n);
       }
     }
